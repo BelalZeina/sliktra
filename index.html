@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sliktra — Business Growth Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1330;
+    --bg-alt:#141939;
+    --bg-soft:#1B2148;
+    --panel:#181E45;
+    --text:#F4F5FA;
+    --text-muted:#9AA0C3;
+    --text-dim:#6A6F94;
+    --line:rgba(244,245,250,0.09);
+    --amber:#FF8A3D;
+    --amber-soft:rgba(255,138,61,0.14);
+    --cyan:#3DDBFF;
+    --cyan-soft:rgba(61,219,255,0.14);
+    --green:#6EE7A0;
+    --green-soft:rgba(110,231,160,0.14);
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+    pointer-events:none;
+    z-index:0;
+    opacity:0.5;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  section{position:relative; z-index:1;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--amber);}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--amber); color:#0E1330;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 30px -10px rgba(255,138,61,0.55);}
+  .btn-ghost{background:transparent; color:var(--text); border-color:rgba(244,245,250,0.22);}
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
+  .btn-sm{padding:10px 18px; font-size:13.5px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(14,19,48,0.72);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; max-width:var(--maxw); margin:0 auto;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:21px;
+    display:flex; align-items:center; gap:9px;
+  }
+  .logo-mark{width:26px; height:26px; position:relative; flex-shrink:0;}
+  .logo-mark span{position:absolute; border-radius:50%; opacity:0.9;}
+  .logo-mark .a{width:16px;height:16px; background:var(--amber); top:0; left:0;}
+  .logo-mark .c{width:16px;height:16px; background:var(--cyan); bottom:0; left:5px; mix-blend-mode:screen;}
+  .logo-mark .g{width:16px;height:16px; background:var(--green); top:2px; right:0; mix-blend-mode:screen;}
+  .nav-links{display:flex; gap:32px; font-size:14.5px; color:var(--text-muted);}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:22px; height:2px; background:var(--text);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:96px 0 70px;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .hero h1{font-size:clamp(36px, 5vw, 60px); line-height:1.08; margin-bottom:22px;}
+  .hero h1 .hl{color:var(--amber);}
+  .hero p.lede{font-size:18px; color:var(--text-muted); max-width:520px; margin-bottom:34px;}
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px;}
+  .hero-metrics{display:grid; grid-template-columns:repeat(4,auto); gap:30px;}
+  .metric .num{font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700;}
+  .metric .lbl{font-size:12.5px; color:var(--text-dim); margin-top:2px;}
+
+  .hero-visual{position:relative; height:440px;}
+  .orbit-svg{width:100%; height:100%;}
+  .orbit-label{
+    position:absolute; font-family:'IBM Plex Mono',monospace; font-size:12px;
+    padding:6px 12px; border-radius:999px; border:1px solid var(--line);
+    background:rgba(20,25,57,0.85); backdrop-filter:blur(6px);
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes spin-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+  /* ---------- SECTION GENERIC ---------- */
+  .section{padding:100px 0;}
+  .section-alt{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,40px); margin-bottom:14px;}
+  .section-head p{color:var(--text-muted); font-size:16.5px;}
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{padding:44px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .trust-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:28px;}
+  .trust-item{display:flex; align-items:center; gap:10px; color:var(--text-dim); font-size:14px;}
+  .trust-item .dot{width:6px; height:6px; border-radius:50%; background:var(--amber);}
+
+  /* ---------- WHO WE ARE ---------- */
+  .who{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  .who-visual{
+    aspect-ratio:1/1; border-radius:var(--radius);
+    background:linear-gradient(155deg, var(--panel), var(--bg));
+    border:1px solid var(--line); position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .who-visual .ring{position:absolute; border-radius:50%; border:1px solid var(--line);}
+  .who h2{font-size:clamp(26px,3.2vw,36px); margin-bottom:18px;}
+  .who p{color:var(--text-muted); font-size:16.5px; margin-bottom:16px; max-width:480px;}
+
+  /* ---------- CHALLENGES ---------- */
+  .challenge-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .challenge-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; transition:border-color .25s ease, transform .25s ease;
+  }
+  .challenge-card:hover{border-color:rgba(255,138,61,0.4); transform:translateY(-4px);}
+  .challenge-card .ic{width:38px; height:38px; border-radius:10px; background:var(--amber-soft); display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+  .challenge-card h4{font-size:16.5px; margin-bottom:6px; font-family:'Inter',sans-serif; font-weight:600;}
+  .challenge-card p{font-size:14px; color:var(--text-dim);}
+  .challenge-note{
+    margin-top:30px; text-align:center; font-family:'Space Grotesk',sans-serif; font-size:20px;
+    color:var(--text-muted);
+  }
+  .challenge-note span{color:var(--amber);}
+
+  /* ---------- PILLARS ---------- */
+  .pillars-wrap{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center;}
+  .pillar-diagram{position:relative; height:400px;}
+  .pillar-list{display:flex; flex-direction:column; gap:14px;}
+  .pillar-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 26px; cursor:default; transition:border-color .25s ease, background .25s ease;
+    display:flex; gap:18px; align-items:flex-start;
+  }
+  .pillar-card .num{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--text-dim); padding-top:3px;}
+  .pillar-card h4{font-size:18px; margin-bottom:6px;}
+  .pillar-card .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .pillar-card .tags span{font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(244,245,250,0.06); color:var(--text-muted);}
+  .pillar-card.mk:hover{border-color:rgba(255,138,61,0.45); background:linear-gradient(90deg, var(--amber-soft), transparent);}
+  .pillar-card.tc:hover{border-color:rgba(61,219,255,0.45); background:linear-gradient(90deg, var(--cyan-soft), transparent);}
+  .pillar-card.bd:hover{border-color:rgba(110,231,160,0.45); background:linear-gradient(90deg, var(--green-soft), transparent);}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .service-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px 24px; transition:transform .25s ease, border-color .25s ease;
+  }
+  .service-card:hover{transform:translateY(-5px); border-color:rgba(61,219,255,0.4);}
+  .service-card .ic{font-family:'Space Grotesk',sans-serif; font-size:22px; color:var(--cyan); margin-bottom:18px;}
+  .service-card h4{font-size:16px; margin-bottom:8px;}
+  .service-card p{font-size:13.5px; color:var(--text-dim); margin-bottom:16px;}
+  .service-card .more{font-size:13px; color:var(--cyan); display:inline-flex; align-items:center; gap:6px;}
+
+  /* ---------- INDUSTRIES ---------- */
+  .industry-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .industry-card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    background:linear-gradient(155deg, var(--bg-soft), var(--bg-alt));
+  }
+  .industry-card h4{font-size:16px; margin-bottom:8px;}
+  .industry-card p{font-size:13.5px; color:var(--text-dim); margin-bottom:12px;}
+  .industry-card .rel{font-size:12px; color:var(--text-dim); font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- PROCESS ---------- */
+  .process-line{position:relative; display:grid; grid-template-columns:repeat(6,1fr); gap:12px;}
+  .process-line::before{
+    content:""; position:absolute; top:19px; left:0; right:0; height:1px; background:var(--line);
+  }
+  .process-step{position:relative; padding-top:52px;}
+  .process-step .dot{
+    position:absolute; top:0; left:0; width:40px; height:40px; border-radius:50%;
+    background:var(--bg-alt); border:1px solid var(--amber); color:var(--amber);
+    display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:13px;
+  }
+  .process-step h4{font-size:15.5px; margin-bottom:8px;}
+  .process-step p{font-size:13px; color:var(--text-dim);}
+
+  /* ---------- PORTFOLIO PREVIEW ---------- */
+  .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .pf-card{
+    border-radius:var(--radius); border:1px solid var(--line); overflow:hidden;
+    background:var(--panel); transition:transform .25s ease, border-color .25s ease;
+  }
+  .pf-card:hover{transform:translateY(-5px); border-color:rgba(255,138,61,0.4);}
+  .pf-cover{
+    height:150px; position:relative;
+    display:flex; align-items:flex-end; padding:16px;
+    background:linear-gradient(135deg, var(--cover-a,#2a2f5c), var(--cover-b,#171b3d));
+  }
+  .pf-cover span{font-family:'IBM Plex Mono',monospace; font-size:11.5px; padding:4px 10px; border-radius:999px; background:rgba(14,19,48,0.55); border:1px solid rgba(244,245,250,0.18);}
+  .pf-body{padding:20px;}
+  .pf-body h4{font-size:16px; margin-bottom:4px;}
+  .pf-body .client{font-size:13px; color:var(--text-dim); margin-bottom:12px;}
+  .pf-body .result{font-family:'Space Grotesk',sans-serif; color:var(--green); font-size:14px; margin-bottom:14px;}
+  .pf-body .view{font-size:13px; color:var(--amber);}
+
+  /* ---------- CASE STUDY ---------- */
+  .case{
+    border-radius:20px; border:1px solid var(--line);
+    background:linear-gradient(150deg, var(--bg-soft), var(--bg-alt));
+    padding:52px; display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;
+  }
+  .case-meta{display:flex; gap:10px; margin-bottom:18px;}
+  .case-meta span{font-size:12px; font-family:'IBM Plex Mono',monospace; padding:5px 12px; border-radius:999px; border:1px solid var(--line); color:var(--text-muted);}
+  .case h3{font-size:clamp(24px,3vw,32px); margin-bottom:16px;}
+  .case p{color:var(--text-muted); margin-bottom:22px; font-size:15.5px;}
+  .case-metrics{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .case-metrics .m .num{font-family:'Space Grotesk',sans-serif; font-size:30px; font-weight:700; color:var(--amber);}
+  .case-metrics .m .lbl{font-size:12.5px; color:var(--text-dim); margin-top:2px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-wrap{position:relative; max-width:760px; margin:0 auto; text-align:center;}
+  .testi-slide{display:none;}
+  .testi-slide.active{display:block; animation:fadein .5s ease;}
+  @keyframes fadein{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:none;}}
+  .stars{color:var(--amber); font-size:16px; margin-bottom:18px; letter-spacing:3px;}
+  .testi-slide p.quote{font-size:20px; font-family:'Space Grotesk',sans-serif; font-weight:500; line-height:1.5; margin-bottom:26px;}
+  .testi-person{display:flex; align-items:center; justify-content:center; gap:12px;}
+  .testi-avatar{width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--amber),var(--cyan));}
+  .testi-person .who-name{font-size:14.5px; font-weight:600;}
+  .testi-person .who-role{font-size:13px; color:var(--text-dim);}
+  .testi-dots{display:flex; justify-content:center; gap:8px; margin-top:30px;}
+  .testi-dots button{width:8px; height:8px; border-radius:50%; border:none; background:var(--line); cursor:pointer;}
+  .testi-dots button.active{background:var(--amber); width:22px; border-radius:5px; transition:all .25s ease;}
+
+  /* ---------- INSIGHTS ---------- */
+  .insight-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .insight-card{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--panel);}
+  .insight-cover{height:130px; background:linear-gradient(135deg, var(--bg-soft), var(--bg-alt)); position:relative;}
+  .insight-body{padding:20px;}
+  .insight-cat{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.08em;}
+  .insight-body h4{font-size:16px; margin:10px 0 8px;}
+  .insight-body p{font-size:13.5px; color:var(--text-dim);}
+  .insight-meta{font-size:12px; color:var(--text-dim); margin-top:12px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 0; cursor:pointer; font-size:16.5px; font-weight:500; font-family:'Space Grotesk',sans-serif;
+  }
+  .faq-q .plus{font-size:20px; color:var(--amber); transition:transform .25s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a p{padding-bottom:22px; color:var(--text-muted); font-size:15px; max-width:640px;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    border-radius:24px; padding:70px 50px; text-align:center; position:relative; overflow:hidden;
+    background:radial-gradient(ellipse at 50% -20%, rgba(255,138,61,0.22), transparent 60%), var(--panel);
+    border:1px solid var(--line);
+  }
+  .final-cta h2{font-size:clamp(28px,4vw,42px); margin-bottom:16px;}
+  .final-cta p{color:var(--text-muted); margin-bottom:32px; font-size:16.5px;}
+  .final-actions{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:64px 0 30px; background:var(--bg-alt);}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.3fr; gap:40px; margin-bottom:50px;}
+  .footer-col h5{font-size:13px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); margin-bottom:18px; font-family:'IBM Plex Mono',monospace; font-weight:500;}
+  .footer-col a, .footer-col p{display:block; font-size:14.5px; color:var(--text-muted); margin-bottom:10px;}
+  .footer-col a:hover{color:var(--amber);}
+  .newsletter-form{display:flex; gap:8px; margin-top:6px;}
+  .newsletter-form input{
+    flex:1; padding:11px 14px; border-radius:8px; border:1px solid var(--line);
+    background:var(--bg); color:var(--text); font-size:13.5px; font-family:'Inter',sans-serif;
+  }
+  .newsletter-form input:focus{outline:2px solid var(--amber); outline-offset:1px;}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-top:28px; border-top:1px solid var(--line); font-size:13px; color:var(--text-dim);
+  }
+  .social-row{display:flex; gap:14px;}
+  .social-row a{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px;}
+  .social-row a:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed; bottom:26px; right:26px; z-index:60;
+    width:56px; height:56px; border-radius:50%; background:#25D366;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 25px -6px rgba(37,211,102,0.6);
+    transition:transform .25s ease;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+
+  /* ---------- FORM VALIDATION ---------- */
+  .field-error{color:#FF6B6B; font-size:12.5px; margin-top:6px; display:none;}
+  .field-error.show{display:block;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-grid, .who, .pillars-wrap, .case{grid-template-columns:1fr;}
+    .hero-visual{height:320px; order:-1;}
+    .challenge-grid, .services-grid, .industry-grid, .portfolio-grid, .insight-grid{grid-template-columns:repeat(2,1fr);}
+    .process-line{grid-template-columns:repeat(3,1fr); row-gap:40px;}
+    .process-line::before{display:none;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+  @media (max-width:600px){
+    .challenge-grid, .services-grid, .industry-grid, .portfolio-grid, .insight-grid{grid-template-columns:1fr;}
+    .process-line{grid-template-columns:1fr;}
+    .hero-metrics{grid-template-columns:repeat(2,1fr);}
+    .case{padding:32px 24px;}
+    .final-cta{padding:48px 24px;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <span class="logo-mark"><span class="a"></span><span class="c"></span><span class="g"></span></span>
+      Sliktra
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#process">Process</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary btn-sm">Book Free Consultation</a>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Business Growth Partner</div>
+      <h1>Helping businesses grow through <span class="hl">marketing, technology</span> &amp; business development</h1>
+      <p class="lede">We build brands, develop digital products, streamline operations, and design growth strategies you can actually measure — as one integrated partner, not three separate vendors.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book Free Consultation</a>
+        <a href="#portfolio" class="btn btn-ghost">Explore Portfolio</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><div class="num">120+</div><div class="lbl">Projects delivered</div></div>
+        <div class="metric"><div class="num">95%</div><div class="lbl">Client satisfaction</div></div>
+        <div class="metric"><div class="num">10+</div><div class="lbl">Industries served</div></div>
+        <div class="metric"><div class="num">5+</div><div class="lbl">Years in business</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="orbit-svg" viewBox="0 0 400 400">
+        <g style="transform-origin:200px 200px; animation:spin-slow 40s linear infinite;">
+          <circle cx="170" cy="150" r="100" fill="none" stroke="#FF8A3D" stroke-width="1.4" opacity="0.55"/>
+        </g>
+        <g style="transform-origin:200px 200px; animation:spin-slow 55s linear infinite reverse;">
+          <circle cx="240" cy="230" r="100" fill="none" stroke="#3DDBFF" stroke-width="1.4" opacity="0.55"/>
+        </g>
+        <g style="transform-origin:200px 200px; animation:spin-slow 65s linear infinite;">
+          <circle cx="195" cy="255" r="100" fill="none" stroke="#6EE7A0" stroke-width="1.4" opacity="0.55"/>
+        </g>
+        <circle cx="200" cy="200" r="46" fill="#181E45" stroke="rgba(244,245,250,0.18)"/>
+        <text x="200" y="196" text-anchor="middle" fill="#F4F5FA" font-family="Space Grotesk" font-size="13" font-weight="600">SLIKTRA</text>
+        <text x="200" y="212" text-anchor="middle" fill="#9AA0C3" font-family="IBM Plex Mono" font-size="9">growth engine</text>
+      </svg>
+      <div class="orbit-label" style="top:8%; left:2%;" id="floatA">Marketing</div>
+      <div class="orbit-label" style="bottom:14%; right:0%;" id="floatB">Technology</div>
+      <div class="orbit-label" style="bottom:2%; left:26%;" id="floatC">Business Dev</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST STRIP ================= -->
+<section class="trust">
+  <div class="wrap trust-row">
+    <div class="trust-item"><span class="dot" style="background:#FF8A3D;"></span>Serving startups to enterprise</div>
+    <div class="trust-item"><span class="dot" style="background:#3DDBFF;"></span>Restaurants · Clinics · Retail · Education</div>
+    <div class="trust-item"><span class="dot" style="background:#6EE7A0;"></span>Marketing + Tech + Strategy, one partner</div>
+    <div class="trust-item"><span class="dot" style="background:#FF8A3D;"></span>Measured, reported, accountable results</div>
+  </div>
+</section>
+
+<!-- ================= WHO WE ARE ================= -->
+<section class="section reveal">
+  <div class="wrap who">
+    <div class="who-visual">
+      <div class="ring" style="width:70%; height:70%;"></div>
+      <div class="ring" style="width:46%; height:46%;"></div>
+      <svg width="60%" height="60%" viewBox="0 0 100 100" style="position:relative;">
+        <path d="M20 70 L38 40 L55 55 L80 25" stroke="#FF8A3D" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="80" cy="25" r="4" fill="#3DDBFF"/>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">Who we are</div>
+      <h2>One partner. Three disciplines. A single growth plan.</h2>
+      <p>Sliktra is a business growth partner — we combine marketing, technology, and business strategy into one integrated engagement.</p>
+      <p>Instead of selling isolated services, we start with your business problem, then assemble the right mix of branding, software, and process work to solve it — with results you can track.</p>
+      <a href="#pillars" class="btn btn-ghost btn-sm">Learn more about our approach</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BUSINESS CHALLENGES ================= -->
+<section class="section section-alt reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The problem</div>
+      <h2>Growing a business isn't easy</h2>
+      <p>Most companies don't need more vendors — they need someone to diagnose what's actually holding growth back.</p>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card"><div class="ic">📉</div><h4>Low sales</h4><p>Traffic or footfall exists, but it isn't converting into revenue.</p></div>
+      <div class="challenge-card"><div class="ic">🎯</div><h4>Weak branding</h4><p>The business looks inconsistent, generic, or hard to remember.</p></div>
+      <div class="challenge-card"><div class="ic">🌐</div><h4>Poor online presence</h4><p>No website, outdated site, or invisible on search and social.</p></div>
+      <div class="challenge-card"><div class="ic">⚙️</div><h4>Manual operations</h4><p>Spreadsheets and guesswork where software should be doing the work.</p></div>
+      <div class="challenge-card"><div class="ic">🔁</div><h4>Inefficient sales process</h4><p>Leads fall through the cracks with no clear pipeline or follow-up.</p></div>
+      <div class="challenge-card"><div class="ic">🤝</div><h4>Retention problems</h4><p>Customers try the business once and don't come back.</p></div>
+    </div>
+    <p class="challenge-note">Every challenge has a <span>strategic solution.</span></p>
+  </div>
+</section>
+
+<!-- ================= THREE PILLARS ================= -->
+<section class="section reveal" id="pillars">
+  <div class="wrap pillars-wrap">
+    <div class="pillar-diagram">
+      <svg viewBox="0 0 360 360" width="100%" height="100%">
+        <circle cx="150" cy="140" r="110" fill="rgba(255,138,61,0.12)" stroke="#FF8A3D" stroke-width="1.2"/>
+        <circle cx="220" cy="140" r="110" fill="rgba(61,219,255,0.12)" stroke="#3DDBFF" stroke-width="1.2"/>
+        <circle cx="185" cy="210" r="110" fill="rgba(110,231,160,0.12)" stroke="#6EE7A0" stroke-width="1.2"/>
+        <text x="110" y="105" fill="#FF8A3D" font-family="Space Grotesk" font-size="14" font-weight="600">Marketing</text>
+        <text x="235" y="105" fill="#3DDBFF" font-family="Space Grotesk" font-size="14" font-weight="600">Technology</text>
+        <text x="140" y="290" fill="#6EE7A0" font-family="Space Grotesk" font-size="13" font-weight="600">Business Dev</text>
+        <text x="185" y="180" text-anchor="middle" fill="#F4F5FA" font-family="IBM Plex Mono" font-size="10">integrated</text>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">Our solution</div>
+      <h2 style="font-size:clamp(26px,3.2vw,36px); margin-bottom:26px;">The three pillars of business growth</h2>
+      <div class="pillar-list">
+        <div class="pillar-card mk">
+          <div class="num">01</div>
+          <div>
+            <h4 style="color:#FF8A3D;">Marketing</h4>
+            <p style="color:var(--text-muted); font-size:14.5px;">Build a brand people remember and a demand engine that keeps working.</p>
+            <div class="tags"><span>Branding</span><span>Digital Marketing</span><span>SEO</span><span>Social Media</span></div>
+          </div>
+        </div>
+        <div class="pillar-card tc">
+          <div class="num">02</div>
+          <div>
+            <h4 style="color:#3DDBFF;">Technology</h4>
+            <p style="color:var(--text-muted); font-size:14.5px;">Ship the software that runs your business, not just represents it online.</p>
+            <div class="tags"><span>Websites</span><span>Mobile Apps</span><span>CRM</span><span>ERP</span><span>POS</span></div>
+          </div>
+        </div>
+        <div class="pillar-card bd">
+          <div class="num">03</div>
+          <div>
+            <h4 style="color:#6EE7A0;">Business Development</h4>
+            <p style="color:var(--text-muted); font-size:14.5px;">Turn strategy into a repeatable growth plan with clear ownership.</p>
+            <div class="tags"><span>Strategy</span><span>Sales Optimization</span><span>Market Research</span><span>Process Improvement</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section section-alt reveal" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we do</div>
+      <h2>Services built to work together</h2>
+      <p>Pick a single service or combine several — every engagement plugs into the same growth plan.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><div class="ic">◆</div><h4>Branding</h4><p>Identity systems that make a business instantly recognizable.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">▲</div><h4>Digital Marketing</h4><p>Paid, organic, and lifecycle campaigns tied to revenue.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">●</div><h4>Social Media</h4><p>Content and community management that builds real audiences.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">▣</div><h4>Web Development</h4><p>Fast, conversion-focused websites built to scale.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">▥</div><h4>Mobile Apps</h4><p>iOS and Android apps for customers, staff, or operations.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">◈</div><h4>CRM Systems</h4><p>Track every lead and customer in one connected system.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">◫</div><h4>ERP Systems</h4><p>Unify inventory, finance, and operations under one platform.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">◐</div><h4>SEO</h4><p>Rank where your customers are already searching.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">◔</div><h4>UI/UX Design</h4><p>Interfaces people understand in the first five seconds.</p><span class="more">Learn more →</span></div>
+      <div class="service-card"><div class="ic">◭</div><h4>Business Consulting</h4><p>Strategic guidance grounded in market and operational data.</p><span class="more">Learn more →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDUSTRIES ================= -->
+<section class="section reveal" id="industries">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Who we serve</div>
+      <h2>Industries we help grow</h2>
+      <p>Every industry has its own growth levers — we tailor the mix of services to fit yours.</p>
+    </div>
+    <div class="industry-grid">
+      <div class="industry-card"><h4>Restaurants</h4><p>Online ordering, delivery integration, and local demand.</p><span class="rel">Branding · POS · Social</span></div>
+      <div class="industry-card"><h4>Healthcare</h4><p>Booking systems, patient trust, and compliant digital presence.</p><span class="rel">Website · CRM · SEO</span></div>
+      <div class="industry-card"><h4>Real Estate</h4><p>Listing platforms and lead pipelines that don't go cold.</p><span class="rel">CRM · Web · Ads</span></div>
+      <div class="industry-card"><h4>Retail</h4><p>E-commerce, inventory sync, and loyalty programs.</p><span class="rel">ERP · POS · Marketing</span></div>
+      <div class="industry-card"><h4>Education</h4><p>Enrollment funnels and student-facing digital tools.</p><span class="rel">Website · CRM · Content</span></div>
+      <div class="industry-card"><h4>Manufacturing</h4><p>Process automation and B2B lead generation.</p><span class="rel">ERP · Strategy · SEO</span></div>
+      <div class="industry-card"><h4>Startups</h4><p>Brand-from-zero and MVP builds under real time pressure.</p><span class="rel">Branding · App · Strategy</span></div>
+      <div class="industry-card"><h4>Professional Services</h4><p>Authority-building content and referral systems.</p><span class="rel">Branding · SEO · CRM</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section section-alt reveal" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How we work</div>
+      <h2>A process built for accountability</h2>
+      <p>The same six stages, every project — so you always know what's next and what it should produce.</p>
+    </div>
+    <div class="process-line">
+      <div class="process-step"><div class="dot">01</div><h4>Discovery</h4><p>Understand the business, goals, and constraints.</p></div>
+      <div class="process-step"><div class="dot">02</div><h4>Research</h4><p>Study the market, competitors, and customer behavior.</p></div>
+      <div class="process-step"><div class="dot">03</div><h4>Strategy</h4><p>Define the plan, priorities, and success metrics.</p></div>
+      <div class="process-step"><div class="dot">04</div><h4>Execution</h4><p>Build the branding, software, or campaigns.</p></div>
+      <div class="process-step"><div class="dot">05</div><h4>Optimization</h4><p>Test, measure, and refine against real data.</p></div>
+      <div class="process-step"><div class="dot">06</div><h4>Growth</h4><p>Scale what works into a repeatable engine.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO PREVIEW ================= -->
+<section class="section reveal" id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Our work</div>
+      <h2>Featured projects</h2>
+      <p>A sample of engagements across branding, software, and growth strategy.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="pf-card"><div class="pf-cover" style="--cover-a:#3a2a5c; --cover-b:#171b3d;"><span>Restaurant</span></div><div class="pf-body"><h4>Order &amp; Loyalty Platform</h4><div class="client">Regional restaurant group</div><div class="result">+150% online orders</div><span class="view">View project →</span></div></div>
+      <div class="pf-card"><div class="pf-cover" style="--cover-a:#1e4a5c; --cover-b:#171b3d;"><span>Healthcare</span></div><div class="pf-body"><h4>Clinic Booking System</h4><div class="client">Multi-location clinic</div><div class="result">-35% no-shows</div><span class="view">View project →</span></div></div>
+      <div class="pf-card"><div class="pf-cover" style="--cover-a:#2a5c3a; --cover-b:#171b3d;"><span>Retail</span></div><div class="pf-body"><h4>E-commerce Relaunch</h4><div class="client">Fashion retailer</div><div class="result">+210% conversion</div><span class="view">View project →</span></div></div>
+      <div class="pf-card"><div class="pf-cover" style="--cover-a:#5c3a2a; --cover-b:#171b3d;"><span>Startup</span></div><div class="pf-body"><h4>Brand &amp; MVP Launch</h4><div class="client">Logistics startup</div><div class="result">Seed round secured</div><span class="view">View project →</span></div></div>
+      <div class="pf-card"><div class="pf-cover" style="--cover-a:#3a5c4a; --cover-b:#171b3d;"><span>Education</span></div><div class="pf-body"><h4>Enrollment CRM</h4><div class="client">Private school network</div><div class="result">+80% lead follow-up</div><span class="view">View project →</span></div></div>
+      <div class="pf-card"><div class="pf-cover" style="--cover-a:#5c2a4a; --cover-b:#171b3d;"><span>Real Estate</span></div><div class="pf-body"><h4>Listings Web Platform</h4><div class="client">Property developer</div><div class="result">+120% qualified leads</div><span class="view">View project →</span></div></div>
+    </div>
+    <div style="text-align:center; margin-top:36px;"><a href="#" class="btn btn-ghost">View All Portfolio</a></div>
+  </div>
+</section>
+
+<!-- ================= CASE STUDY ================= -->
+<section class="section section-alt reveal">
+  <div class="wrap">
+    <div class="case">
+      <div>
+        <div class="case-meta"><span>Retail</span><span>6-month engagement</span></div>
+        <h3>How a regional retailer rebuilt its growth engine</h3>
+        <p>Facing flat sales and a fragmented online presence, the client needed a rebrand, a new e-commerce platform, and a real sales process — not another one-off campaign.</p>
+        <a href="#" class="btn btn-ghost btn-sm">Read full case study</a>
+      </div>
+      <div class="case-metrics">
+        <div class="m"><div class="num">+180%</div><div class="lbl">Sales growth</div></div>
+        <div class="m"><div class="num">+300%</div><div class="lbl">Qualified leads</div></div>
+        <div class="m"><div class="num">-40%</div><div class="lbl">Operational costs</div></div>
+        <div class="m"><div class="num">+55%</div><div class="lbl">Customer retention</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section reveal">
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 50px; text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">Client voices</div>
+      <h2>What clients say about working with us</h2>
+    </div>
+    <div class="testi-wrap">
+      <div class="testi-slide active">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Sliktra rebuilt our brand and our booking system in the same engagement. Our team finally works from one system instead of five."</p>
+        <div class="testi-person"><div class="testi-avatar"></div><div><div class="who-name">Layla Haddad</div><div class="who-role">Owner, Clinic Network</div></div></div>
+      </div>
+      <div class="testi-slide">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"We'd worked with agencies before, but this was the first time marketing and the actual software roadmap were planned together."</p>
+        <div class="testi-person"><div class="testi-avatar"></div><div><div class="who-name">Omar Farouk</div><div class="who-role">Founder, Retail Group</div></div></div>
+      </div>
+      <div class="testi-slide">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The process section of the proposal was exactly how the project actually ran. No surprises, and the results matched what was promised."</p>
+        <div class="testi-person"><div class="testi-avatar"></div><div><div class="who-name">Sara Ali</div><div class="who-role">Operations Director, Education Network</div></div></div>
+      </div>
+      <div class="testi-dots">
+        <button class="active" data-i="0"></button><button data-i="1"></button><button data-i="2"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSIGHTS ================= -->
+<section class="section section-alt reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Business insights</div>
+      <h2>Latest articles</h2>
+      <p>Practical thinking on marketing, technology, and business growth.</p>
+    </div>
+    <div class="insight-grid">
+      <div class="insight-card"><div class="insight-cover"></div><div class="insight-body"><div class="insight-cat">Marketing</div><h4>Why branding alone won't fix low sales</h4><p>The gap between how a business looks and how it actually sells.</p><div class="insight-meta">6 min read</div></div></div>
+      <div class="insight-card"><div class="insight-cover"></div><div class="insight-body"><div class="insight-cat">Technology</div><h4>When a business is ready for a CRM</h4><p>Signs that spreadsheets are quietly costing you customers.</p><div class="insight-meta">5 min read</div></div></div>
+      <div class="insight-card"><div class="insight-cover"></div><div class="insight-body"><div class="insight-cat">Strategy</div><h4>Building a growth plan you can actually measure</h4><p>Turning strategy documents into weekly, trackable actions.</p><div class="insight-meta">7 min read</div></div></div>
+    </div>
+    <div style="text-align:center; margin-top:36px;"><a href="#" class="btn btn-ghost">View Blog</a></div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section reveal" id="faq">
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 40px; text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">FAQ</div>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <div class="faq-q"><span>Why choose Sliktra?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Because you get one accountable partner covering marketing, technology, and strategy, instead of managing separate vendors that don't talk to each other.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>What industries do you serve?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Restaurants, healthcare, retail, education, real estate, manufacturing, startups, and professional services, among others.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>How long does a project take?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Most engagements run 6 to 16 weeks depending on scope, with larger multi-service projects planned in phases.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Do you offer custom solutions?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Yes. Every engagement starts with discovery, so the mix of services is built around your specific business, not a fixed package.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Can I request only one service?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Yes — you can start with a single service, such as branding or a website, and expand later as needs grow.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>How do consultations work?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Book a free 30-minute call. We'll discuss your goals and outline a recommended approach, with no obligation to proceed.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA / CONTACT ================= -->
+<section class="section reveal" id="contact">
+  <div class="wrap">
+    <div class="final-cta">
+      <h2>Let's build your next growth story</h2>
+      <p>Tell us about your business, and we'll come back with a growth plan built specifically for it.</p>
+      <div class="final-actions">
+        <a href="#contactForm" class="btn btn-primary">Book Free Consultation</a>
+        <a href="#contactForm" class="btn btn-ghost">Contact Us</a>
+      </div>
+      <form id="contactForm" style="max-width:480px; margin:40px auto 0; text-align:left; display:grid; gap:14px;">
+        <div>
+          <input type="text" id="cName" placeholder="Full name" style="width:100%; padding:13px 16px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-family:'Inter',sans-serif;">
+          <div class="field-error" id="errName">Please enter your name.</div>
+        </div>
+        <div>
+          <input type="email" id="cEmail" placeholder="Work email" style="width:100%; padding:13px 16px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-family:'Inter',sans-serif;">
+          <div class="field-error" id="errEmail">Please enter a valid email.</div>
+        </div>
+        <div>
+          <textarea id="cMsg" rows="3" placeholder="What are you looking to grow?" style="width:100%; padding:13px 16px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; resize:vertical;"></textarea>
+          <div class="field-error" id="errMsg">Please tell us a bit about your project.</div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send message</button>
+        <div id="formSuccess" style="display:none; color:var(--green); font-size:14px; text-align:center;">Thanks — we'll be in touch within one business day.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#top" class="logo" style="margin-bottom:16px; display:flex;">
+          <span class="logo-mark"><span class="a"></span><span class="c"></span><span class="g"></span></span>Sliktra
+        </a>
+        <p style="max-width:260px;">A business growth partner combining marketing, technology, and strategy into one integrated engagement.</p>
+        <div class="social-row" style="margin-top:16px;">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="X">x</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick links</h5>
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#process">Our process</a>
+        <a href="#portfolio">Portfolio</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#services">Branding</a>
+        <a href="#services">Web &amp; App Development</a>
+        <a href="#services">CRM &amp; ERP</a>
+        <a href="#services">Business Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h5>Stay updated</h5>
+        <p>Get growth insights in your inbox, monthly.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="you@company.com" required>
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+        <p style="margin-top:16px; font-size:13px;">hello@sliktra.com</p>
+        <p style="font-size:13px;">+20 100 000 0000</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sliktra. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.07-1.32A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1.81.83-3.02-.2-.31A7.9 7.9 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.3-5.9c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.4-.57 1.6-1.12.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28z"/></svg>
+</a>
+
+<script>
+  // Mobile menu (simple toggle for nav-links)
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.right = '20px';
+    navLinks.style.background = '#141939';
+    navLinks.style.border = '1px solid rgba(244,245,250,0.09)';
+    navLinks.style.borderRadius = '12px';
+    navLinks.style.padding = '16px 22px';
+    navLinks.style.gap = '14px';
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Floating hero labels
+  document.getElementById('floatA').style.animation = 'float 5s ease-in-out infinite';
+  document.getElementById('floatB').style.animation = 'float 6s ease-in-out infinite 1s';
+  document.getElementById('floatC').style.animation = 'float 5.5s ease-in-out infinite 0.5s';
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = 0;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Testimonial slider
+  const slides = document.querySelectorAll('.testi-slide');
+  const dots = document.querySelectorAll('.testi-dots button');
+  let ti = 0;
+  function showSlide(i){
+    slides.forEach(s => s.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    slides[i].classList.add('active');
+    dots[i].classList.add('active');
+    ti = i;
+  }
+  dots.forEach(d => d.addEventListener('click', () => showSlide(parseInt(d.dataset.i))));
+  setInterval(() => showSlide((ti + 1) % slides.length), 6000);
+
+  // Contact form validation
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cName');
+    const email = document.getElementById('cEmail');
+    const msg = document.getElementById('cMsg');
+    let valid = true;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    document.getElementById('errName').classList.toggle('show', name.value.trim() === '');
+    if (name.value.trim() === '') valid = false;
+
+    document.getElementById('errEmail').classList.toggle('show', !emailRe.test(email.value.trim()));
+    if (!emailRe.test(email.value.trim())) valid = false;
+
+    document.getElementById('errMsg').classList.toggle('show', msg.value.trim().length < 5);
+    if (msg.value.trim().length < 5) valid = false;
+
+    if (valid) {
+      document.getElementById('formSuccess').style.display = 'block';
+      form.reset();
+    }
+  });
+
+  // Newsletter fake submit
+  document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Joined ✓';
+    setTimeout(() => btn.textContent = 'Join', 2500);
+  });
+</script>
+
+</body>
+</html>
